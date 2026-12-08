@@ -53,7 +53,7 @@ button{background:#007a6e;color:#fff;border:0;padding:10px 18px;border-radius:5p
 
 def layout(titulo, contenido):
     return f"""<html><head><meta charset='utf-8'><title>{titulo}</title>{CSS}</head>
-    <body><header><h1>Portal de Control Escolar</h1><p>CONALEP León II | CDA 304</p></header>
+    <body><header><h1>Portal de Boleta de Calificaciones</h1><p>CONALEP León II | CDA 304</p></header>
     <main>{contenido}</main></body></html>"""
 
 @app.route("/")

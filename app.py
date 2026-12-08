@@ -19,7 +19,7 @@ def init_db():
     cur.execute("CREATE TABLE IF NOT EXISTS notificaciones (id INTEGER PRIMARY KEY, mensaje TEXT, fecha TEXT)")
     if cur.execute("SELECT COUNT(*) FROM alumnos").fetchone()[0] == 0:
         alumnos = [
-            ("20263001","Torres Silva Regina Michel","304","TOSR090101MGT"),
+            ("20263001","Pérez Gómez Luis Ángel","304","TOSR090101MGT"),
             ("20263002","García López Juan Carlos","304","GALJ090202HGT"),
             ("20263003","Hernández Ruiz María Fernanda","305","HERF090303MGT"),
             ("20263004","Martínez Pérez Diego","305","MAPD090404HGT"),
@@ -27,8 +27,8 @@ def init_db():
         ]
         cur.executemany("INSERT INTO alumnos (matricula,nombre,grupo,curp) VALUES (?,?,?,?)", alumnos)
         cals = [(1,"Gestión de Servicios en la Nube",1,9.5),(1,"Matemáticas",1,8.7),
-                (2,"Gestión de Servicios en la Nube",1,8.2),(3,"Programación",1,9.0),
-                (4,"Inglés",1,7.8),(5,"Gestión de Servicios en la Nube",1,10.0)]
+                (2,"DOMINIO DE PARADIGMAS",1,8.2),(3,"Programación",1,9.0),
+                (4,"Inglés",1,7.8),(5,"LENGUAJES",1,10.0)]
         cur.executemany("INSERT INTO calificaciones (alumno_id,materia,parcial,calificacion) VALUES (?,?,?,?)", cals)
         cur.execute("INSERT INTO notificaciones (mensaje,fecha) VALUES (?,?)",
                     ("Se publicaron las calificaciones del Parcial 1", str(date.today())))
